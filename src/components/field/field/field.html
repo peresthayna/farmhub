@@ -1,0 +1,23 @@
+<po-page-default
+  p-title="Gerenciamento de Talhões">
+  <app-get-fields (selectedField)="hasSelectedField($event)" (selectedFarm)="hasSelectedFarm($event)" (loadedFields)="hasLoadedFields($event)"></app-get-fields>
+
+  @if (farm && farm.id) {
+    <span style="padding-left: 10px;">
+      Fazenda selecionada: <strong>{{farm.name}}</strong>
+    </span>
+    <br/>
+    <br/>
+    <po-button p-label="Cadastrar novo" p-kind="primary" (p-click)="openSlide()"></po-button>
+    <po-table
+      [p-columns]="columns"
+      [p-items]="fields"
+      p-striped="true"
+      p-responsive="true"
+      [p-hide-table-search]="false">
+    </po-table>
+    }
+</po-page-default>
+
+<app-page-slide header="Cadastrar talhão" icon="an an-tree icon" [inputNames]="inputNames" (updated)="changeValue($event)" (submitted)="submit()" [object]="field"></app-page-slide>
+<app-modal header="Deseja remover o Talhão: " [name]="fieldSelected.name" (confirm)="confirmRemove()"></app-modal>

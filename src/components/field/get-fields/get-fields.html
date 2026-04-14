@@ -1,0 +1,6 @@
+<po-dropdown [p-label]="farmDropdownLabel" [p-actions]="actionsFarm">
+</po-dropdown>
+@if (farm && farm.id && showFieldsDropdown) {
+  <po-dropdown [p-label]="fieldDropdownLabel" [p-actions]="actionsField" style="margin-left: 20px;">
+  </po-dropdown>
+}
