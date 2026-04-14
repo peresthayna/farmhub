@@ -1,0 +1,116 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="logo">
+            <span class="logo-text">FarmHub</span>
+        </div>
+        <div class="actions">
+            <a class="link" [routerLink]="['/register']">Registrar</a>
+            <a class="link" [routerLink]="['/login']">Login</a>
+        </div>
+    </div>
+</nav>
+<div class="hero">
+  <div class="hero-content">
+    <h1>Gerencie sua fazenda de forma inteligente</h1>
+    <p>Controle safras, estoque e produção em um só lugar</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" [routerLink]="['/register']">Começar agora</a>
+      <a class="btn-secondary" [routerLink]="['/login']">Fazer login</a>
+    </div>
+  </div>
+</div>
+<section class="features">
+  <div class="features-container">
+
+    <h2>Funcionalidades</h2>
+    <p class="subtitle">Tudo que você precisa para gerenciar sua fazenda</p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="icon">🌾</div>
+        <h3>Gestão de Safras</h3>
+        <p>Controle plantio, colheita e produtividade de forma simples.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">📦</div>
+        <h3>Controle de Estoque</h3>
+        <p>Gerencie insumos e evite falta ou desperdício.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">🧱</div>
+        <h3>Talhões</h3>
+        <p>Organize sua fazenda por áreas e aumente a eficiência.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>Dashboard</h3>
+        <p>Acompanhe tudo com gráficos e indicadores.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="how-it-works">
+  <div class="how-container">
+
+    <h2>Como funciona</h2>
+    <p class="subtitle">Comece a gerenciar sua fazenda em poucos passos</p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Cadastre sua fazenda</h3>
+        <p>Adicione suas propriedades e organize suas áreas.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Gerencie suas safras</h3>
+        <p>Controle plantio, colheita e insumos com facilidade.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Acompanhe resultados</h3>
+        <p>Visualize dados e tome decisões melhores.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="cta">
+  <div class="cta-container">
+    <h2>Pronto para transformar sua gestão agrícola?</h2>
+    <p>Comece agora gratuitamente e leve sua fazenda para o próximo nível</p>
+
+    <a class="btn-cta" [routerLink]="['/register']">Começar agora</a>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>FarmHub</h3>
+      <p>Gestão inteligente para o agro</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Início</a>
+      <a [routerLink]="['/login']">Login</a>
+      <a [routerLink]="['/register']">Cadastro</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 FarmHub. Todos os direitos reservados.</p>
+  </div>
+</footer>

@@ -1,1 +1,52 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-brand-01-base: #28a745;
+  --color-brand-02-base: #28a745;
+  --color-brand-03-base: #28a745;
+  --color-brand-04-base: #28a745;
+  --color-brand-05-base: red;
+
+  --color-brand-01-lightest: #eafaf1;
+  --color-brand-01-light: #81c784;
+  --color-brand-01-dark: #1e7e34;
+  --color-brand-01-darkest: #155724;
+
+  --color-brand-02-lightest: #eafaf1;
+  --color-brand-02-light: #81c784;
+  --color-brand-02-dark: #1e7e34;
+  --color-brand-02-darkest: #155724;
+
+  --color-brand-03-lightest: #eafaf1;
+  --color-brand-03-light: #81c784;
+  --color-brand-03-base: #28a745;
+  --color-brand-03-dark: #1e7e34;
+
+  --color-feedback-success-base: #28a745;
+
+  --color-action-default: #28a745;
+  --color-action-hover: #1e7e34 !important;
+  --color-action-pressed: #155724;
+  --color-action-focus: #81c784;
+
+  --color-feedback-success-base: #28a745;
+  --color-feedback-success-dark: #1e7e34;
+
+  --color-widget-color-action-hover: #1e7e34;
+  --color-widget-color-action-active: #1e7e34;
+}
+
+.po-page-login-register-link a:hover {
+    color: #1e7e34 !important;
+    text-decoration: underline;
+}
+
+.po-menu-item:hover, .po-menu-icon-container:hover, .po-button[p-kind=tertiary]:hover, .po-item-list:hover, .po-dropdown-button:hover {
+  background-color: #81c784 !important;
+}
+
+.po-item-list:hover {
+  color: #1e7e34 !important;
+}
+
+.po-table .p-element[data-po-table-column-name="ações"] .po-table-header-flex {
+  justify-content: center !important;
+}
