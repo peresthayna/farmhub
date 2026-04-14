@@ -1,0 +1,12 @@
+<div class="container">
+  <h2>Cadastre-se</h2>
+  <div class="inputs">
+    <po-input name="name" [(ngModel)]="user.name" p-placeholder="Insira seu nome"> </po-input>
+    <po-input name="email" [(ngModel)]="user.email" p-placeholder="Insira seu e-mail"> </po-input>
+    <po-password name="password" [(ngModel)]="user.password" p-placeholder="Insira sua senha"> </po-password>
+    <div class="center">
+      <po-button p-label="Confirmar" (p-click)="onSubmit()"> </po-button><br>
+      <a [routerLink]="['/login']">Fazer login</a>
+    </div>
+  </div>
+</div>
