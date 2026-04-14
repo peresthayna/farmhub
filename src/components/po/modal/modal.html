@@ -1,0 +1,7 @@
+<po-modal #modal p-title="Remover">
+  <p>{{header}}<strong>{{name}}</strong>?</p>
+  <po-modal-footer [p-disabled-align]="false">
+    <po-button p-label="Cancelar" (p-click)="close()"></po-button>
+    <po-button p-label="Confirmar" p-kind="primary" (p-click)="sendConfirm()"></po-button>
+  </po-modal-footer>
+</po-modal>

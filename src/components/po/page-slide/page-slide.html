@@ -1,0 +1,18 @@
+<po-page-slide #pageSlide [p-title]="header">
+  <div class="form">
+    <div class="align">
+      <i [class]="icon"></i>
+    </div>
+    @for(input of inputNames; track input.id) {
+      @if(input.type == 'text') {
+        <po-input [name]="input.name" [(ngModel)]="object[input.name]" [p-label]="input.label" (p-change)="changeValues()"> </po-input>
+      }
+      @if(input.type == 'number') {
+        <po-number [name]="input.name" [p-label]="input.label" [(ngModel)]="object[input.name]" (p-change)="changeValues()"> </po-number>
+      }
+    }
+    <div class="align">
+      <po-button class="btn-confirm" p-label="Confirmar" p-kind="primary" (p-click)="submit()" [p-disabled]="isConfirmDisabled"></po-button>
+    </div>
+  </div>
+</po-page-slide>
