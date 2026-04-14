@@ -1,0 +1,15 @@
+<po-page-default
+  p-title="Gerenciamento de Fazendas">
+  <po-button p-label="Cadastrar nova" p-kind="primary" (p-click)="openPageSlide()"></po-button>
+
+  <po-table
+    [p-columns]="columns"
+    [p-items]="farms"
+    p-striped="true"
+    p-responsive="true"
+    [p-hide-table-search]="false">
+  </po-table>
+</po-page-default>
+
+<app-page-slide header="Cadastrar fazenda" icon="an an-farm icon" [inputNames]="inputNames" (updated)="changeValue($event)" (submitted)="submit()" [object]="farm"></app-page-slide>
+<app-modal header="Deseja remover a Fazenda: " [name]="rowName" (confirm)="confirmRemove()"></app-modal>
