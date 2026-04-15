@@ -8,5 +8,5 @@ export interface Crop {
   harvestDate: Date,
   status: string,
   field: Field,
-  actions: []
+  actions: string[]
 }

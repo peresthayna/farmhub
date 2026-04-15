@@ -139,7 +139,7 @@ export class FarmList implements OnInit {
   }
 
   openPageSlide() {
-    this.pageSlide.clean();
+    this.farm = {} as Farm;
     this.pageSlide.openSlide();
   }
 }

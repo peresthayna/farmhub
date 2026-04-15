@@ -5,10 +5,17 @@
     </div>
     @for(input of inputNames; track input.id) {
       @if(input.type == 'text') {
-        <po-input [name]="input.name" [(ngModel)]="object[input.name]" [p-label]="input.label" (p-change)="changeValues()"> </po-input>
+        <po-input [name]="input.name" [(ngModel)]="object[input.name]" [p-label]="input.label" (p-change)="changeValues()" required> </po-input>
       }
       @if(input.type == 'number') {
         <po-number [name]="input.name" [p-label]="input.label" [(ngModel)]="object[input.name]" (p-change)="changeValues()"> </po-number>
+      }
+      @if(input.type == 'select') {
+        <div style="font-size: 16px;"><strong>Status</strong></div>
+        <po-dropdown [p-label]="input.label" [p-actions]="input.options"> </po-dropdown>
+      }
+      @if(input.type == 'date') {
+        <po-datepicker [name]="input.name" [p-label]="input.label" [(ngModel)]="object[input.name]" (p-change)="changeValues()"> </po-datepicker>
       }
     }
     <div class="align">

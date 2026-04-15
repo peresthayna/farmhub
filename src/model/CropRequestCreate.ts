@@ -4,6 +4,5 @@ export interface CropRequestCreate {
   plantDate: Date,
   harvestDate: Date,
   status: string,
-  fieldId: number,
-  isActive: boolean
+  fieldId: number
 }

@@ -1,0 +1,19 @@
+<po-page-default p-title="Gerenciamento de Safras">
+<app-get-fields [showFieldsDropdown]="true" (selectedField)="hasSelectedField($event)"></app-get-fields>
+
+  @if (field && field.id) {
+    <br/>
+    <br/>
+    <po-button p-label="Cadastrar safra" p-kind="primary" (p-click)="openSlide()"></po-button>
+    <po-table
+      [p-columns]="columns"
+      [p-items]="crops"
+      p-striped="true"
+      p-responsive="true"
+      [p-hide-table-search]="false">
+    </po-table>
+  }
+</po-page-default>
+
+<app-page-slide header="Cadastrar safra" icon="an an-plant icon" [inputNames]="inputNames" (updated)="changeValue($event)" (submitted)="submit()" [object]="crop"></app-page-slide>
+<app-modal header="Deseja remover a Safra: " [name]="crop.name" (confirm)="confirmRemove()"></app-modal>

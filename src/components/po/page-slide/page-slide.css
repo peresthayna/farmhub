@@ -4,7 +4,7 @@
 }
 
 .form {
-  padding: 50px 100px;
+  padding: 30px 100px 0 100px;
 }
 
 .align {
@@ -17,3 +17,6 @@
   color: var(--color-brand-01-base);
 }
 
+po-dropdown {
+  width: 100%;
+}
