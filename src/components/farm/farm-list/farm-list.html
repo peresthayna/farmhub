@@ -12,4 +12,4 @@
 </po-page-default>
 
 <app-page-slide header="Cadastrar fazenda" icon="an an-farm icon" [inputNames]="inputNames" (updated)="changeValue($event)" (submitted)="submit()" [object]="farm"></app-page-slide>
-<app-modal header="Deseja remover a Fazenda: " [name]="rowName" (confirm)="confirmRemove()"></app-modal>
+<app-modal header="Deseja remover a Fazenda: " [name]="farm.name" (confirm)="confirmRemove()"></app-modal>

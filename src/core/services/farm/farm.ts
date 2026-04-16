@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Farm } from '../../../model/Farm';
+import { FarmRequestCreate } from '../../../model/FarmRequestCreate';
+import { FarmRequestUpdate } from '../../../model/FarmRequestUpdate';
 
 @Injectable({
   providedIn: 'root',
@@ -19,11 +21,11 @@ export class FarmService {
     return this.http.get<Farm>(`${this.API_URL}/${id}`);
   }
 
-  create(farm: Farm): Observable<Farm> {
+  create(farm: FarmRequestCreate): Observable<Farm> {
     return this.http.post<Farm>(this.API_URL, farm);
   }
 
-  update(id: number, farm: Farm): Observable<Farm> {
+  update(id: number, farm: FarmRequestUpdate): Observable<Farm> {
     return this.http.put<Farm>(`${this.API_URL}/${id}`, farm);
   }
 

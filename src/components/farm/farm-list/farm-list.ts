@@ -1,3 +1,4 @@
+import { FarmRequestUpdate } from './../../../model/FarmRequestUpdate';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { PoModule, PoTableColumn, PoTableModule } from '@po-ui/ng-components';
 import { Farm } from '../../../model/Farm';
@@ -6,6 +7,7 @@ import { PoTemplatesModule } from '@po-ui/ng-templates';
 import { FormsModule } from '@angular/forms';
 import { PageSlide } from "../../po/page-slide/page-slide";
 import { Modal } from "../../po/modal/modal";
+import { FarmRequestCreate } from '../../../model/FarmRequestCreate';
 
 @Component({
   selector: 'app-farm-list',
@@ -18,8 +20,6 @@ export class FarmList implements OnInit {
   @ViewChild(PageSlide) pageSlide: PageSlide;
   @ViewChild(Modal) modal: Modal;
   isEdit: boolean = false;
-  rowId: number;
-  rowName: string = '';
   farms: Farm[] = [];
   columns: Array<PoTableColumn> = [
     { property: 'id', label: 'Código', type: 'number', width: '10%' },
@@ -86,7 +86,11 @@ export class FarmList implements OnInit {
 
   submit() {
     if(this.isEdit) {
-      this.farmService.update(this.rowId, this.farm).subscribe({
+      let farmUpdate: FarmRequestUpdate = {} as FarmRequestUpdate;
+      farmUpdate.id = this.farm.id;
+      farmUpdate.name = this.farm.name;
+      farmUpdate.location = this.farm.location;
+      this.farmService.update(farmUpdate.id, farmUpdate).subscribe({
         next: (data) => {
           this.pageSlide.closeSlide();
           this.loadFarms();
@@ -95,14 +99,17 @@ export class FarmList implements OnInit {
         error: (err) => console.error('Erro ao atualizar fazenda', err)
       });
     } else {
-      this.farmService.create(this.farm).subscribe({
+      let farmCreate: FarmRequestCreate = {} as FarmRequestCreate;
+      farmCreate.name = this.farm.name;
+      farmCreate.location = this.farm.location;
+      this.farmService.create(farmCreate).subscribe({
         next: (data) => {
           this.pageSlide.closeSlide();
           this.loadFarms();
           this.farm = { name: '', location: '', user: '', actions: [] };
         },
         error: (err) => console.error('Erro ao criar fazenda', err)
-      })
+      });
     }
   }
 
@@ -113,7 +120,7 @@ export class FarmList implements OnInit {
   }
 
   edit(row) {
-    this.rowId = row.id;
+    this.farm.id = row.id;
     this.farm.name = row.name;
     this.farm.location = row.location;
     this.pageSlide.openSlide();
@@ -122,13 +129,13 @@ export class FarmList implements OnInit {
   }
 
   remove(row) {
-    this.rowName = row.name;
-    this.rowId = row.id;
+    this.farm.id = row.id;
+    this.farm.name = row.name;
     this.modal.open();
   }
 
   confirmRemove() {
-    this.farmService.delete(this.rowId).subscribe({
+    this.farmService.delete(this.farm.id).subscribe({
       next: (data) => {
         this.modal.close();
         this.loadFarms();

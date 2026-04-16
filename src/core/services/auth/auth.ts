@@ -11,6 +11,7 @@ export class AuthService {
 	constructor(private http: HttpClient) {}
 
 	login(data: any) {
+    this.logout();
 		return this.http.post(`${this.API_URL}/login`, data);
 	}
 
