@@ -8,6 +8,7 @@ import { authGuard } from '../core/guards/auth.guard';
 import { Dashboard } from '../components/dashboard/dashboard';
 import { FieldList } from '../components/field/field/field';
 import { CropList } from '../components/crop/crop/crop';
+import { InventoryList } from '../components/inventory/inventory/inventory';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: 'farm', loadChildren: () => import('../components/farm/farm.routes').then(m => m.FARM_ROUTES) },
       { path: 'field', component: FieldList },
       { path: 'crop', component: CropList },
+      { path: 'inventory', component: InventoryList },
     ],
   },
   { path: '', component: Landing, pathMatch: 'full' },

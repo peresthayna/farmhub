@@ -1,0 +1,22 @@
+<po-page-default
+  p-title="Gerenciamento de Estoque">
+  <app-get-fields (selectedFarm)="hasSelectedFarm($event)"></app-get-fields>
+  @if (farm && farm.id) {
+    <span style="padding-left: 10px;">
+      Fazenda selecionada: <strong>{{farm.name}}</strong>
+    </span>
+    <br/>
+    <br/>
+    <po-button p-label="Cadastrar novo" p-kind="primary" (p-click)="openSlide()"></po-button>
+    <po-table
+      [p-columns]="columns"
+      [p-items]="inventories"
+      p-striped="true"
+      p-responsive="true"
+      [p-hide-table-search]="false">
+    </po-table>
+    }
+</po-page-default>
+
+<app-page-slide header="Cadastrar Estoque" icon="an an-warehouse" [inputNames]="inputNames" (updated)="changeValue($event)" (submitted)="submit()" [object]="inventory"></app-page-slide>
+<app-modal header="Deseja remover o Estoque: " [name]="inventory.name" (confirm)="confirmRemove()"></app-modal>
