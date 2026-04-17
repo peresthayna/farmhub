@@ -1,6 +1,6 @@
 import { CropRequestCreate } from './../../../model/CropRequestCreate';
 import { Component, ViewChild } from '@angular/core';
-import { PoModule, PoTableColumn } from '@po-ui/ng-components';
+import { PoModule, PoNotificationService, PoTableColumn } from '@po-ui/ng-components';
 import { GetFields } from "../../field/get-fields/get-fields";
 import { Field } from '../../../model/Field';
 import { PageSlide } from '../../po/page-slide/page-slide';
@@ -53,31 +53,36 @@ export class CropList {
     id: 1,
     name: 'name',
     label: 'Nome',
-    type: 'text'
+    type: 'text',
+    disabled: false
   },
   {
     id: 2,
     name: 'type',
     label: 'Tipo',
-    type: 'text'
+    type: 'text',
+    disabled: false
   },
   {
     id: 3,
     name: 'plantDate',
     label: 'Data do plantio',
-    type: 'date'
+    type: 'date',
+    disabled: false
   },
   {
     id: 4,
     name: 'harvestDate',
     label: 'Data da colheita',
-    type: 'date'
+    type: 'date',
+    disabled: false
   },
   {
     id: 5,
     name: 'status',
     label: 'Status',
     type: 'select',
+    disabled: false,
     options: [{
       label: 'Plantado',
       action: () => this.select('Plantado')
@@ -93,7 +98,8 @@ export class CropList {
   }];
 
   constructor(
-    private cropService: CropService
+    private cropService: CropService,
+    private poNotification: PoNotificationService
   ) {}
 
   hasSelectedField(field) {
@@ -107,7 +113,12 @@ export class CropList {
         this.crops = [];
         this.crops = data;
         this.crops.forEach(crop => crop.actions = ['edit', 'remove']);
-      }, error: (err) => console.error(err)
+      }, error: (err) => {
+        const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+        this.poNotification.error('Erro ao buscar safras: ' + errorMessage);
+      }
     })
   }
 
@@ -116,6 +127,11 @@ export class CropList {
   }
 
   openSlide() {
+    this.clearFields();
+    this.isEdit = false;
+    this.createDisabled = true;
+
+    this.pageSlide.updateConfirmDisabled(this.createDisabled);
     this.pageSlide.openSlide();
   }
 
@@ -146,8 +162,14 @@ export class CropList {
       next: (data) => {
         this.cancel();
         this.clearFields();
+        this.poNotification.success('Safra removida com sucesso!');
       },
-      error: (err) => console.error('Erro ao remover safra', err)
+      error: (err) => {
+        const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+        this.poNotification.error('Erro ao remover safra: ' + errorMessage);
+      }
     });
   }
 
@@ -172,8 +194,14 @@ export class CropList {
           this.pageSlide.closeSlide();
           this.loadCrops();
           this.clearFields();
+          this.poNotification.success('Safra atualizada com sucesso!');
         },
-        error: (err) => console.error('Erro ao atualizar safra', err)
+        error: (err) => {
+          const errorMessage = err.status === 0
+              ? 'Não foi possível conectar ao servidor.'
+              : err.error?.message || err.message;
+          this.poNotification.error('Erro ao atualizar safra: ' + errorMessage);
+        }
       });
     } else {
       let cropRequestCreate: CropRequestCreate = {} as CropRequestCreate;
@@ -189,8 +217,14 @@ export class CropList {
           this.pageSlide.closeSlide();
           this.loadCrops();
           this.clearFields();
+          this.poNotification.success('Safra criada com sucesso!');
         },
-        error: (err) => console.error('Erro ao criar safra', err)
+        error: (err) => {
+          const errorMessage = err.status === 0
+              ? 'Não foi possível conectar ao servidor.'
+              : err.error?.message || err.message;
+          this.poNotification.error('Erro ao criar safra: ' + errorMessage);
+        }
       })
     }
   }

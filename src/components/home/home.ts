@@ -18,7 +18,7 @@ export class Home implements OnInit {
     { label: 'Fazenda', link: '/home/farm', icon: 'an an-farm', shortLabel: 'fazenda' },
     { label: 'Talhão', link: '/home/field', icon: 'an an-tree', shortLabel: 'talhao' },
     { label: 'Safra', link: '/home/crop', icon: 'an an-plant', shortLabel: 'safra' },
-    { label: 'Estoque', icon: 'an an-warehouse', shortLabel: 'estoque' }
+    { label: 'Estoque', link: '/home/inventory', icon: 'an an-warehouse', shortLabel: 'estoque' }
   ];
   actions: Array<PoToolbarAction> = [
     { label: 'Logout', action: item => this.logout() }

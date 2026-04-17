@@ -1,6 +1,6 @@
 import { Farm } from './../../../model/Farm';
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
-import { PoDropdownAction, PoModalComponent, PoModule, PoPageSlideComponent, PoTableColumn } from '@po-ui/ng-components';
+import { PoDropdownAction, PoModalComponent, PoModule, PoNotificationService, PoPageSlideComponent, PoTableColumn } from '@po-ui/ng-components';
 import { Field } from '../../../model/Field';
 import { FarmService } from '../../../core/services/farm/farm';
 import { FieldService } from '../../../core/services/field/field';
@@ -60,18 +60,21 @@ export class FieldList {
     id: 1,
     name: 'name',
     label: 'Nome',
-    type: 'text'
+    type: 'text',
+    disabled: false
   },
   {
     id: 2,
     name: 'size',
     label: 'Tamanho (ha)',
-    type: 'number'
-  }]
+    type: 'number',
+    disabled: false
+  }];
 
   constructor(
     private fieldService: FieldService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private poNotification: PoNotificationService
   ) {}
 
   hasSelectedFarm(farm) {
@@ -102,8 +105,14 @@ export class FieldList {
           this.pageSlide.closeSlide();
           this.loadFields();
           this.clearFields();
+          this.poNotification.success('Talhão atualizado com sucesso!');
         },
-        error: (err) => console.error('Erro ao atualizar talhão', err)
+        error: (err) => {
+          const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+          this.poNotification.error('Erro ao atualizar talhão: ' + errorMessage);
+        }
       });
     } else {
       this.fieldRequestCreate.farmId = this.farm.id;
@@ -115,8 +124,14 @@ export class FieldList {
           this.pageSlide.closeSlide();
           this.loadFields();
           this.clearFields();
+          this.poNotification.success('Talhão criado com sucesso!');
         },
-        error: (err) => console.error('Erro ao criar talhão', err)
+        error: (err) => {
+          const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+          this.poNotification.error('Erro ao criar talhão: ' + errorMessage);
+        }
       })
     }
   }
@@ -153,8 +168,14 @@ export class FieldList {
       next: (data) => {
         this.cancel();
         this.loadFields();
+        this.poNotification.success('Talhão removido com sucesso!');
       },
-      error: (err) => console.error('Erro ao remover talhão', err)
+      error: (err) => {
+        const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+        this.poNotification.error('Erro ao remover talhão: ' + errorMessage);
+      }
     });
   }
 

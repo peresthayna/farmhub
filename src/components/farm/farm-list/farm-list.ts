@@ -1,6 +1,6 @@
 import { FarmRequestUpdate } from './../../../model/FarmRequestUpdate';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { PoModule, PoTableColumn, PoTableModule } from '@po-ui/ng-components';
+import { PoModule, PoNotificationService, PoTableColumn, PoTableModule } from '@po-ui/ng-components';
 import { Farm } from '../../../model/Farm';
 import { FarmService } from '../../../core/services/farm/farm';
 import { PoTemplatesModule } from '@po-ui/ng-templates';
@@ -55,18 +55,21 @@ export class FarmList implements OnInit {
     id: 1,
     name: 'name',
     label: 'Nome',
-    type: 'text'
+    type: 'text',
+    disabled: false
   },
   {
     id: 2,
     name: 'location',
     label: 'Localização',
-    type: 'text'
+    type: 'text',
+    disabled: false
   }]
 
   constructor(
     private farmService: FarmService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private poNotification: PoNotificationService
   ) {}
 
   ngOnInit(): void {
@@ -80,7 +83,12 @@ export class FarmList implements OnInit {
         this.farms.forEach(farm => farm.actions = ['edit', 'remove']);
         this.cdr.detectChanges();
       },
-      error: (err) => console.error('Erro ao buscar fazendas', err)
+      error: (err) => {
+        const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+        this.poNotification.error('Erro ao buscar fazendas: ' + errorMessage);
+      }
     });
   }
 
@@ -95,8 +103,14 @@ export class FarmList implements OnInit {
           this.pageSlide.closeSlide();
           this.loadFarms();
           this.farm = { name: '', location: '', user: '', actions: [] };
+          this.poNotification.success('Fazenda atualizada com sucesso!');
         },
-        error: (err) => console.error('Erro ao atualizar fazenda', err)
+        error: (err) => {
+          const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+          this.poNotification.error('Erro ao atualizar fazenda: ' + errorMessage);
+        }
       });
     } else {
       let farmCreate: FarmRequestCreate = {} as FarmRequestCreate;
@@ -107,8 +121,14 @@ export class FarmList implements OnInit {
           this.pageSlide.closeSlide();
           this.loadFarms();
           this.farm = { name: '', location: '', user: '', actions: [] };
+          this.poNotification.success('Fazenda criada com sucesso!');
         },
-        error: (err) => console.error('Erro ao criar fazenda', err)
+        error: (err) => {
+          const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+          this.poNotification.error('Erro ao criar fazenda: ' + errorMessage);
+        }
       });
     }
   }
@@ -140,8 +160,14 @@ export class FarmList implements OnInit {
         this.modal.close();
         this.loadFarms();
         this.farm = { name: '', location: '', user: '', actions: [] };
+        this.poNotification.success('Fazenda removida com sucesso!');
       },
-      error: (err) => console.error('Erro ao remover fazenda', err)
+      error: (err) => {
+        const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+        this.poNotification.error('Erro ao remover fazenda: ' + errorMessage);
+      }
     });
   }
 

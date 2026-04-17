@@ -3,7 +3,7 @@ import { Farm } from '../../../model/Farm';
 import { Field } from '../../../model/Field';
 import { FarmService } from '../../../core/services/farm/farm';
 import { FieldService } from '../../../core/services/field/field';
-import { PoDropdownAction, PoModule } from '@po-ui/ng-components';
+import { PoDropdownAction, PoModule, PoNotificationService } from '@po-ui/ng-components';
 
 @Component({
   selector: 'app-get-fields',
@@ -28,7 +28,8 @@ export class GetFields {
   constructor(
     private farmService: FarmService,
     private fieldService: FieldService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private poNotification: PoNotificationService
   ) {}
 
   ngOnInit(): void {
@@ -46,7 +47,12 @@ export class GetFields {
         });
         this.cd.detectChanges();
       },
-      error: (err) => console.error('Erro ao buscar fazendas', err)
+      error: (err) => {
+        const errorMessage = err.status === 0
+          ? 'Não foi possível conectar ao servidor.'
+          : err.error?.message || err.message;
+        this.poNotification.error('Erro ao buscar fazendas: ' + errorMessage);
+      }
     });
   }
 
@@ -71,7 +77,12 @@ export class GetFields {
         this.loadedFields.emit(this.fields);
         this.cd.detectChanges();
       },
-      error: (err) => console.error('Erro ao buscar talhões', err)
+      error: (err) => {
+        const errorMessage = err.status === 0
+            ? 'Não foi possível conectar ao servidor.'
+            : err.error?.message || err.message;
+        this.poNotification.error('Erro ao buscar talhões: ' + errorMessage);
+      }
     });
   }
 
